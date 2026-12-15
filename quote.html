@@ -165,6 +165,31 @@ h2{font-size:clamp(24px,5vw,34px);font-weight:900;margin:0 0 10px}
 .step p{margin:0;color:var(--muted);font-size:14.5px}
 footer{padding:36px 0 50px;color:var(--muted);font-size:14px;text-align:center}
 footer b{color:var(--ink)}
+
+/* glance strip */
+.glance{padding-block:22px 10px;border-top:0}
+.gl{background:var(--navy-2);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+@media (max-width:640px){.gl{grid-template-columns:1fr}}
+.gl h2{font-size:clamp(20px,4.5vw,26px);margin-bottom:6px}
+.glchips{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.glchips li{position:relative;padding-left:22px;font-size:14.5px;color:var(--muted)}
+.glchips li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-weight:800}
+.glchips li#glFt{color:var(--ink);font-weight:700}
+/* proof */
+.quote{margin:0 0 18px;background:var(--navy-2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;padding:18px 20px}
+.quote p{margin:0 0 10px;font-size:16px;line-height:1.55;color:var(--ink)}
+.quote footer{padding:0;text-align:left;font-size:13px;color:var(--muted)}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stack div{background:var(--navy-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stack b{display:block;font-family:'Archivo';font-size:15px;margin-bottom:3px}
+.stack span{font-size:13.5px;color:var(--muted);line-height:1.45}
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:10px max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(11,29,56,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(0);transition:transform .25s}
+.bar[hidden]{display:none}
+.bar.off{transform:translateY(110%)}
+.bbtn{flex:1;text-align:center;background:var(--gold);color:#0b1d38;font-family:'Archivo';font-weight:900;text-decoration:none;border-radius:12px;padding:13px 14px;font-size:15px}
+.bbtn.ghost{flex:0 0 auto;background:none;border:1px solid var(--line);color:var(--ink);padding-inline:18px}
+body.hasbar{padding-bottom:76px}
 @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
 </style>
 </head>
@@ -183,68 +208,19 @@ footer b{color:var(--ink)}
   <p class="vidcapt" id="pvidcapt" hidden>A quick walkthrough of your plan, recorded for you.</p>
 </header>
 
-<section id="plan" class="wrap" hidden>
-  <p class="eyebrow" id="planEyebrow">Your plan</p>
-  <h2 id="planTitle">Your home, lit.</h2>
-  <p class="sub" id="planSub">The numbers from our visit, locked in writing.</p>
-  <div class="optgrid" id="optgrid" hidden></div>
-  <p class="pickhint" id="pickhint" hidden>Tap an option to see its full breakdown below.</p>
-  <div class="plan">
-    <div id="planSvg"></div>
-    <div class="pname" id="pname"></div>
-    <div class="pft" id="pft"></div>
-    <p class="pblurb" id="pblurb"></p>
-    <div class="pwas" id="pwas"></div>
-    <div class="pest" id="pest" hidden>Estimated</div>
-    <div class="ptotal" id="ptotal"></div>
-    <div class="prate" id="prate"></div>
-    <div class="pdisc" id="pdisc"></div>
-    <div class="pwhy" id="pwhy" hidden></div>
-    <ul id="pfeats"></ul>
-    <div class="dep" id="pdep"></div>
-    <div class="fin" id="pfin" hidden></div>
-    <div class="valid" id="pvalid" hidden><span>Quote good through <b id="vdate"></b></span><span class="vleft" id="vleft"></span></div>
-  </div>
-  <div class="expired" id="complete" hidden>
-    <h3>This project is complete.</h3>
-    <p id="comptext">Pricing is custom to each home's roofline and the week it was quoted, so this one has been retired.</p>
-    <p>Want yours? Call or text and we'll come measure.</p>
-    <div class="num">(404) 436-0901</div>
-  </div>
-  <div class="expired" id="expired" hidden>
-    <h3>This quote has expired.</h3>
-    <p id="exptext">Pricing is held for 7 days from the day we quote, because material costs and the install calendar move fast this time of year.</p>
-    <p>Want it refreshed? Call or text and we'll get you a current number the same day.</p>
-    <div class="num">(404) 436-0901</div>
-  </div>
-  <div class="vnote" id="pnote" hidden><b>Virtual estimate.</b> We priced this from photos and aerial imagery. We'll measure in person before any payment, and the final price may go up or down with the exact footage. Your per-foot rate is locked.</div>
-  <div class="accept" id="accept" hidden>
-    <div id="acceptForm">
-      <h3>Ready to light it up?</h3>
-      <p>Accept your quote here and we'll reach out within the hour to set up your deposit and pick your install date.</p>
-      <p class="asum" id="asum"></p>
-      <div class="afields">
-        <div><label for="aName">Name</label><input id="aName" type="text" autocomplete="name"></div>
-        <div><label for="aPhone">Best phone number</label><input id="aPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(404) 555-0123"></div>
-        <div><label for="aEmail">Email (optional)</label><input id="aEmail" type="email" inputmode="email" autocomplete="email"></div>
-        <div><label for="aPay">How would you like to pay the deposit?</label><select id="aPay"><option value="">Choose one</option><option>Zelle</option><option>Card</option><option>Check</option><option>Financing through Hearth</option><option>Not sure yet</option></select></div>
-      </div>
-      <button type="button" class="abtn" id="aBtn">Accept this quote</button>
-      <p class="amsg" id="amsg"></p>
-      <p class="fine">Accepting tells us you're in. Nothing is charged here. Your install date is locked once the deposit is in, and this price is held with it.</p>
-    </div>
-    <div id="acceptDone" hidden>
-      <h3>You're in. 🎉</h3>
-      <p class="done" id="doneText"></p>
-      <p class="fine">Questions in the meantime? Call or text <b>(404) 436-0901</b>.</p>
-    </div>
-  </div>
-  <div class="cta" id="cta">
-    <b>Prefer to talk first?</b> Call or text us:
-    <div class="num">(404) 436-0901</div>
-    A deposit locks in your install date and this price.
+<section class="wrap glance" id="glance">
+  <div class="gl">
+    <div class="glmain"><p class="eyebrow">Designed for your home</p><h2 id="glTitle">Your roofline, mapped.</h2><p class="sub" id="glSub" style="margin-bottom:0">Scroll through what it looks like on real homes, what it does on the nights that matter, and the app that runs it. Your numbers are at the end, priced for your exact roofline.</p></div>
+    <ul class="glchips">
+      <li id="glFt" hidden></li>
+      <li>Track color-matched to your trim</li>
+      <li>Warm white every night + 16 million colors</li>
+      <li>Runs from your phone, on a schedule</li>
+      <li>5-year product warranty</li>
+    </ul>
   </div>
 </section>
+
 
 <section class="wrap">
   <p class="eyebrow">One house, any look</p>
@@ -317,6 +293,85 @@ footer b{color:var(--ink)}
   <div class="vid" id="ivid"></div>
 </section>
 
+
+<section class="wrap" id="proof">
+  <p class="eyebrow">What customers say</p>
+  <h2>Hidden by day. Celebrated by night.</h2>
+  <blockquote class="quote">
+    <p>"An outstanding company with an honest, hard-working, and highly knowledgeable team. From start to finish, their professionalism and attention to detail were exceptional. Year-round lighting at a fair price, completely hidden, built-in. Every day is a colorful day to celebrate."</p>
+    <footer>Beth D. · Dallas, GA · Facebook recommendation</footer>
+  </blockquote>
+  <div class="stack">
+    <div><b>Commercial-grade LEDs</b><span>Rated 50,000+ hours. Sealed IP68, UL-rated hardware.</span></div>
+    <div><b>Installed in 1 to 2 days</b><span>Hidden wiring, color-matched track, property left spotless.</span></div>
+    <div><b>Serviced by section</b><span>Individually addressable. One point fixed without touching the rest.</span></div>
+    <div><b>Yours on night one</b><span>App connected, first scenes and schedules built before we leave.</span></div>
+  </div>
+</section>
+
+<section id="plan" class="wrap" hidden>
+  <p class="eyebrow" id="planEyebrow">Your plan</p>
+  <h2 id="planTitle">Your home, lit.</h2>
+  <p class="sub" id="planSub">Everything above, on your roofline. The numbers from our visit, locked in writing.</p>
+  <div class="optgrid" id="optgrid" hidden></div>
+  <p class="pickhint" id="pickhint" hidden>Tap an option to see its full breakdown below.</p>
+  <div class="plan">
+    <div id="planSvg"></div>
+    <div class="pname" id="pname"></div>
+    <div class="pft" id="pft"></div>
+    <p class="pblurb" id="pblurb"></p>
+    <div class="pwas" id="pwas"></div>
+    <div class="pest" id="pest" hidden>Estimated</div>
+    <div class="ptotal" id="ptotal"></div>
+    <div class="prate" id="prate"></div>
+    <div class="pdisc" id="pdisc"></div>
+    <div class="pwhy" id="pwhy" hidden></div>
+    <ul id="pfeats"></ul>
+    <div class="dep" id="pdep"></div>
+    <div class="fin" id="pfin" hidden></div>
+    <div class="valid" id="pvalid" hidden><span>Quote good through <b id="vdate"></b></span><span class="vleft" id="vleft"></span></div>
+  </div>
+  <div class="expired" id="complete" hidden>
+    <h3>This project is complete.</h3>
+    <p id="comptext">Pricing is custom to each home's roofline and the week it was quoted, so this one has been retired.</p>
+    <p>Want yours? Call or text and we'll come measure.</p>
+    <div class="num">(404) 436-0901</div>
+  </div>
+  <div class="expired" id="expired" hidden>
+    <h3>This quote has expired.</h3>
+    <p id="exptext">Pricing is held for 7 days from the day we quote, because material costs and the install calendar move fast this time of year.</p>
+    <p>Want it refreshed? Call or text and we'll get you a current number the same day.</p>
+    <div class="num">(404) 436-0901</div>
+  </div>
+  <div class="vnote" id="pnote" hidden><b>Virtual estimate.</b> We priced this from photos and aerial imagery. We'll measure in person before any payment, and the final price may go up or down with the exact footage. Your per-foot rate is locked.</div>
+  <div class="accept" id="accept" hidden>
+    <div id="acceptForm">
+      <h3>Ready to light it up?</h3>
+      <p>Accept your quote here and we'll reach out within the hour to set up your deposit and pick your install date.</p>
+      <p class="asum" id="asum"></p>
+      <div class="afields">
+        <div><label for="aName">Name</label><input id="aName" type="text" autocomplete="name"></div>
+        <div><label for="aPhone">Best phone number</label><input id="aPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(404) 555-0123"></div>
+        <div><label for="aEmail">Email (optional)</label><input id="aEmail" type="email" inputmode="email" autocomplete="email"></div>
+        <div><label for="aPay">How would you like to pay the deposit?</label><select id="aPay"><option value="">Choose one</option><option>Zelle</option><option>Card</option><option>Check</option><option>Financing through Hearth</option><option>Not sure yet</option></select></div>
+      </div>
+      <button type="button" class="abtn" id="aBtn">Accept this quote</button>
+      <p class="amsg" id="amsg"></p>
+      <p class="fine">Accepting tells us you're in. Nothing is charged here. Your install date is locked once the deposit is in, and this price is held with it.</p>
+    </div>
+    <div id="acceptDone" hidden>
+      <h3>You're in. 🎉</h3>
+      <p class="done" id="doneText"></p>
+      <p class="fine">Questions in the meantime? Call or text <b>(404) 436-0901</b>.</p>
+    </div>
+  </div>
+  <div class="cta" id="cta">
+    <b>Prefer to talk first?</b> Call or text us:
+    <div class="num">(404) 436-0901</div>
+    A deposit locks in your install date and this price.
+  </div>
+</section>
+
 <section class="wrap">
   <p class="eyebrow">What happens next</p>
   <h2>Three steps to forever lit.</h2>
@@ -337,6 +392,10 @@ footer b{color:var(--ink)}
   Serving Powder Springs, Kennesaw, Acworth, Dallas, Marietta, Cartersville, Woodstock &amp; Canton
 </footer>
 
+<div class="bar" id="bar" hidden>
+  <a class="bbtn" href="#plan" id="barPlan">See your plan ↓</a>
+  <a class="bbtn ghost" href="tel:+14044360901">Call</a>
+</div>
 <script>
 (function(){
   'use strict';
@@ -410,6 +469,7 @@ footer b{color:var(--ink)}
     off=g-net; if(off<=0) mode=0;
     return {ft:ft,rate:rate,gross:g,net:net,netRate:nr,off:off,mode:mode};
   }
+  function first(n){ n=String(n||'').trim(); if(!n) return ''; if(/^the\s/i.test(n)) return n; return n.split(' ')[0]; }
   function parseTok(h){
     var p=h.split('-'), v=p[0], q={};
     if(v==='q3'){
@@ -468,7 +528,9 @@ footer b{color:var(--ink)}
     Q=parseTok(h);
     if(Q&&Q.ft>0&&Q.rate>0){
       $('plan').hidden=false;
-      if(Q.name){ $('forline').innerHTML='Prepared for <b></b>. Everything we talked about, in one place.'; $('forline').querySelector('b').textContent=Q.name; }
+      if(Q.name){ $('forline').innerHTML='Prepared for <b></b>. Take the tour first; your numbers are at the end.'; $('forline').querySelector('b').textContent=Q.name; }
+      try{ var gf=$('glFt'); if(gf&&Q.ft>0){ gf.textContent=NAMES[Q.opt]+' · '+Q.ft+' ft of roofline, measured'+(Q.virtual?' from imagery':' on site'); gf.hidden=false; } if(Q.name&&$('glTitle')) $('glTitle').textContent=first(Q.name)+', here\'s your home, lit.'; }catch(e){}
+      try{ var bar=$('bar'); if(bar){ bar.hidden=false; document.body.classList.add('hasbar'); var planEl=$('plan'); var seen=false; var upd=function(){ bar.classList.toggle('off', window.scrollY<420 || seen); }; if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; upd(); }); },{threshold:0.05}).observe(planEl); } window.addEventListener('scroll',upd,{passive:true}); upd(); } }catch(e){}
       var rec=Q.opt;
       function renderPlan(o){
         $('planSvg').innerHTML=svgHouse(o.i);
@@ -527,7 +589,7 @@ footer b{color:var(--ink)}
         Q.expired=true;
         $('optgrid').hidden=true; $('pickhint').hidden=true; $('pnote').hidden=true; $('accept').hidden=true; $('cta').hidden=true;
         document.querySelector('.plan').hidden=true;
-        $('planTitle').textContent='Your home, lit.'; $('planSub').textContent=(Q.name?Q.name.split(' ')[0]+', your':'Your')+' quote from our visit.';
+        $('planTitle').textContent='Your home, lit.'; $('planSub').textContent=(Q.name?first(Q.name)+', your':'Your')+' quote from our visit.';
         $('exptext').textContent='This one was good through '+new Date(expiresAt).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+'. Pricing is held for '+VALID_DAYS+' days from the day we quote, because material costs and the install calendar move fast this time of year.';
         $('expired').hidden=false;
       }
@@ -584,10 +646,10 @@ footer b{color:var(--ink)}
           Q.expired=true;
           $('optgrid').hidden=true; $('pickhint').hidden=true; $('pnote').hidden=true; $('accept').hidden=true; $('cta').hidden=true; $('expired').hidden=true;
           document.querySelector('.plan').hidden=true;
-          $('planTitle').textContent='Your home, lit.'; $('planSub').textContent=(q.name?q.name.split(' ')[0]+', thank':'Thank')+' you for choosing Lumen 514.';
+          $('planTitle').textContent='Your home, lit.'; $('planSub').textContent=(q.name?first(q.name)+', thank':'Thank')+' you for choosing Lumen 514.';
           $('complete').hidden=false; return;
         }
-        if(q.status==='Accepted'){ showAccepted(q.name||Q.name,q.pkg||NAMES[Q.opt],Number(q.total)||Q.net,0,''); $('doneText').innerHTML=(q.name?q.name.split(' ')[0]+', this':'This')+' quote is marked <b>accepted</b>. We\'re on it; expect a text to set up your deposit and install date.'; }
+        if(q.status==='Accepted'){ showAccepted(q.name||Q.name,q.pkg||NAMES[Q.opt],Number(q.total)||Q.net,0,''); $('doneText').innerHTML=(q.name?first(q.name)+', this':'This')+' quote is marked <b>accepted</b>. We\'re on it; expect a text to set up your deposit and install date.'; }
         var live=(q.link||'').split('#')[1]||'';
         var here=(location.hash||'').replace(/^#/,'');
         if(live&&here&&live!==here&&synced!==live){
