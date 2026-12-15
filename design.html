@@ -7,7 +7,7 @@
 <meta name="description" content="Design permanent roofline lighting for your home. Pick your looks, tell us about your house, and we'll price your design three ways.">
 <meta property="og:title" content="Let's design your home's lighting">
 <meta property="og:description" content="Every night, Christmas, game day, any color from your phone. Takes about 2 minutes.">
-<meta property="og:image" content="https://lumen514.com/assets/mh-accent.jpg">
+<meta property="og:image" content="https://lumen514.com/assets/mh-accent2.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Manrope:wght@500;600;700;800&display=swap">
 <style>
 :root{
@@ -61,6 +61,8 @@ button{font:inherit}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tile{position:relative;border:2px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:var(--navy-2);padding:0;text-align:left;color:var(--ink);transition:border-color .2s,transform .2s}
 .tile img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:saturate(.85) brightness(.85);transition:filter .3s}
+.tile .duo{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--navy)}
+.tile .duo img{aspect-ratio:3/4}
 .tile span{display:block;padding:10px 12px 12px;font-weight:800;font-size:15px;line-height:1.25}
 .tile small{display:block;font-weight:600;color:var(--muted);font-size:12.5px;margin-top:2px}
 .tile::after{content:'';position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:2px solid rgba(244,240,230,.7);background:rgba(11,29,56,.6)}
@@ -154,8 +156,8 @@ input:focus,textarea:focus,.chip:focus-visible,.tile:focus-visible,.btn:focus-vi
     <h2>What should your house light up for?</h2>
     <p class="sub">Tap everything that gets you excited. You'll get all of it, this just tells us what to show you first.</p>
     <div class="tiles" id="looks">
-      <button type="button" class="tile" aria-pressed="false" data-v="Everyday accent lighting"><img src="assets/mh-accent.jpg" alt="" loading="lazy"><span>Every night<small>Warm accent lighting, 365 days</small></span></button>
-      <button type="button" class="tile" aria-pressed="false" data-v="Christmas and holidays"><img src="assets/mh-xmas.jpg" alt="" loading="lazy"><span>Christmas<small>No ladders, no tangles, ever</small></span></button>
+      <button type="button" class="tile" aria-pressed="false" data-v="Everyday accent lighting"><div class="duo"><img src="assets/mh-accent2-tall.jpg" alt="" loading="lazy"><img src="assets/mh-accent-tall.jpg" alt="" loading="lazy"></div><span>Every night<small>Warm accent lighting, 365 days</small></span></button>
+      <button type="button" class="tile" aria-pressed="false" data-v="Christmas and holidays"><img src="assets/mh-xmas.jpg" alt="" loading="lazy"><span>Christmas<small>Red and green, one tap</small></span></button>
       <button type="button" class="tile" aria-pressed="false" data-v="Game days"><img src="assets/mh-game.jpg" alt="" loading="lazy"><span>Game day<small>Your team's colors, every Saturday</small></span></button>
       <button type="button" class="tile" aria-pressed="false" data-v="Fourth of July"><img src="assets/mh-rwb.jpg" alt="" loading="lazy"><span>Fourth of July<small>Red, white &amp; blue on demand</small></span></button>
       <button type="button" class="tile" aria-pressed="false" data-v="Birthdays and celebrations"><img src="assets/mh-purple.jpg" alt="" loading="lazy"><span>Birthdays &amp; parties<small>Graduations, gender reveals, any color</small></span></button>
@@ -234,7 +236,7 @@ input:focus,textarea:focus,.chip:focus-visible,.tile:focus-visible,.btn:focus-vi
         <button type="button" class="chip" aria-pressed="false" data-v="Just getting prices">Just exploring prices</button>
       </div>
     </div>
-    <p class="note">Holiday install dates fill first come, first served. Most homes take 1 to 2 days to install.</p>
+    <p class="note">Install dates fill first come, first served. Most homes take 1 to 2 days to install.</p>
     <p class="err" id="err3"></p>
   </div>
 </section>

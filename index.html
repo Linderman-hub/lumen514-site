@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumen 514 | Permanent Lighting in Powder Springs & West Georgia</title>
-<meta name="description" content="Veteran-owned permanent holiday and accent lighting in Powder Springs, Kennesaw, Acworth, Dallas, Marietta, Cartersville, Woodstock & Canton, GA. 16 million colors from your phone for any occasion: Christmas, game day, birthdays, graduations. Free quotes.">
-<meta property="og:title" content="Lumen 514 | Never hang holiday lights again.">
-<meta property="og:description" content="Permanent roofline lighting, nearly invisible by day, any color at night. Veteran-owned, serving West Georgia.">
-<meta property="og:image" content="https://lumen514.com/assets/hero-threezone.jpg">
+<title>Lumen 514 | Permanent Architectural, Accent &amp; Celebration Lighting in West Georgia</title>
+<meta name="description" content="Permanent exterior lighting for homes and businesses in Powder Springs, Kennesaw, Acworth, Dallas, Marietta, Cartersville, Woodstock &amp; Canton, GA. Architectural warm white every night, accent lighting on peaks, dormers and windows, and any color for celebrations, from your phone. Veteran-owned. Free design.">
+<meta property="og:title" content="Lumen 514 | Permanent lighting, built into the roofline.">
+<meta property="og:description" content="Architectural, accent and celebration lighting for homes and businesses. Nearly invisible by day, any color at night. Veteran-owned, West Georgia.">
+<meta property="og:image" content="https://lumen514.com/assets/hero.jpg">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Manrope:wght@500;700;800&display=swap">
 <script type="application/ld+json">
@@ -15,7 +15,7 @@
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
   "name": "Lumen 514",
-  "description": "Veteran-owned permanent holiday and accent lighting installation.",
+  "description": "Veteran-owned permanent architectural, accent and celebration lighting for homes and businesses.",
   "telephone": "+14044360901",
   "email": "josh@lumen514.com",
   "url": "https://lumen514.com",
@@ -146,15 +146,62 @@ footer b{color:var(--ink)}
 .occasions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .occ{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--muted)}
 .occ.gold{border-color:var(--gold);color:var(--gold)}
+
+/* hero video */
+.hero video.bg{display:block;width:100%;min-height:520px;max-height:82vh;object-fit:cover;object-position:center 55%}
+/* three uses */
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.use{background:var(--navy-2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.use img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.use div{padding:16px 18px 20px}
+.use h3{margin:0 0 6px;font-size:18px}
+.use h3 em{color:var(--gold);font-style:normal}
+.use p{margin:0;color:var(--muted);font-size:14.5px}
+/* accent */
+.accent{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:start}
+@media (max-width:820px){.accent{grid-template-columns:1fr}}
+.accent .big{border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative}
+.accent .big img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.accent .big figcaption,.duo figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;font-size:13px;font-weight:700;letter-spacing:.04em;background:linear-gradient(transparent,rgba(5,13,27,.88))}
+.accent ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.accent li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:15.5px}
+.accent li b{color:var(--ink);display:block;font-family:'Archivo';font-size:16px}
+.accent li::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-top:9px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.duo figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative}
+.duo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+/* same house strip */
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+@media (max-width:640px){.quad{grid-template-columns:repeat(2,1fr)}}
+.quad figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative}
+.quad img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.quad figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;font-size:12.5px;font-weight:700;background:linear-gradient(transparent,rgba(5,13,27,.88))}
+/* installs reel */
+.reel{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){.reel{grid-template-columns:repeat(2,1fr)}}
+.reel figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;background:#000}
+.reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 13px 11px;font-size:13px;font-weight:700;letter-spacing:.04em;background:linear-gradient(transparent,rgba(5,13,27,.88))}
+.reel figcaption small{display:block;font-weight:600;color:var(--muted);letter-spacing:0;font-size:12px}
+/* commercial band */
+.comm{background:linear-gradient(180deg,var(--navy-2),var(--panel));border:1px solid var(--gold);border-radius:16px;padding:30px 26px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
+@media (max-width:820px){.comm{grid-template-columns:1fr}}
+.comm h2{font-size:clamp(24px,3.8vw,34px)}
+.comm .aud{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.comm .aud span{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;color:var(--muted)}
+.comm .cal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.comm .cal span{aspect-ratio:1;border-radius:8px;display:flex;align-items:flex-end;padding:5px}
+.comm .cal span b{font-family:'Archivo';font-size:11px;letter-spacing:.06em;background:rgba(5,13,27,.72);color:#F4F0E6;border-radius:5px;padding:2px 6px}
+.comm .calnote{color:var(--muted);font-size:12.5px;margin:8px 0 0}
 /* scroll reveal */
 .rv{opacity:0;transform:translateY(36px) scale(.97);transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .85s cubic-bezier(.22,.61,.36,1)}
 .rv.in{opacity:1;transform:none}
 .rv.rl{transform:translateX(-36px)}
 .rv.rr{transform:translateX(36px)}
 .rv.rl.in,.rv.rr.in{transform:none}
-.pains .rv:nth-child(2),.steps .rv:nth-child(2),.feats .rv:nth-child(2),.gal .rv:nth-child(2),.occasions .rv:nth-child(2){transition-delay:.1s}
-.pains .rv:nth-child(3),.steps .rv:nth-child(3),.feats .rv:nth-child(3),.gal .rv:nth-child(3),.occasions .rv:nth-child(3){transition-delay:.2s}
-.pains .rv:nth-child(4),.feats .rv:nth-child(4),.gal .rv:nth-child(4),.occasions .rv:nth-child(4){transition-delay:.3s}
+.uses .rv:nth-child(2),.reel .rv:nth-child(2),.quad .rv:nth-child(2),.pains .rv:nth-child(2),.steps .rv:nth-child(2),.feats .rv:nth-child(2),.gal .rv:nth-child(2),.occasions .rv:nth-child(2){transition-delay:.1s}
+.uses .rv:nth-child(3),.reel .rv:nth-child(3),.quad .rv:nth-child(3),.pains .rv:nth-child(3),.steps .rv:nth-child(3),.feats .rv:nth-child(3),.gal .rv:nth-child(3),.occasions .rv:nth-child(3){transition-delay:.2s}
+.reel .rv:nth-child(4),.quad .rv:nth-child(4),.pains .rv:nth-child(4),.feats .rv:nth-child(4),.gal .rv:nth-child(4),.occasions .rv:nth-child(4){transition-delay:.3s}
 .occasions .rv:nth-child(n+5){transition-delay:.4s}
 /* hero entrance */
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -179,24 +226,25 @@ footer b{color:var(--ink)}
     <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 13 13 2l11 11" fill="none" stroke="#F4F0E6" stroke-width="2.6"/><path d="M6 17 13 10l7 7" fill="none" stroke="#D9A845" stroke-width="2.6"/></svg>
     <b>LUMEN 514</b>
   </a>
+  <a class="nl" href="#accent">Accent</a>
   <a class="nl" href="#looks">Looks</a>
+  <a class="nl" href="#installs">Installs</a>
+  <a class="nl" href="/commercial">Commercial</a>
   <a class="nl" href="#how">How it works</a>
-  <a class="nl" href="#gallery">Gallery</a>
-  <a class="nl" href="#about">About</a>
   <a class="nl" href="#faq">FAQ</a>
   <a class="nl" href="tel:+14044360901" style="color:var(--gold)">(404) 436-0901</a>
   <a class="btn" href="/design?src=site">Free Quote</a>
 </div></nav>
 
 <header class="hero" id="top">
-  <img class="bg" src="assets/hero-threezone.jpg" alt="One home showing three permanent lighting looks at once: warm white, red white and blue, and bright white">
+  <video class="bg" muted autoplay loop playsinline preload="metadata" poster="assets/hero.jpg" aria-label="A West Georgia home in warm white permanent lighting at dusk"><source src="assets/hero.mp4" type="video/mp4"></video>
   <div class="veil"></div>
   <div class="content"><div class="wrap">
-    <p class="kicker">Permanent · Professional · Smart</p>
-    <h1>Never hang holiday lights again.</h1>
-    <p class="lead">Permanent roofline lighting, color-matched to your home and nearly invisible by day. Any color, any holiday, any night, from your phone. Veteran-owned and serving West Georgia.</p>
+    <p class="kicker">Permanent · Architectural · Celebration</p>
+    <h1>Permanent lighting, built into the roofline.</h1>
+    <p class="lead">Architectural warm white every night. Accent lighting on the peaks, dormers and windows that make your home yours. Any color for the moments worth celebrating, all from your phone. For homes and businesses across West Georgia.</p>
     <div class="heroctas">
-      <a class="btn" href="/design?src=site">Get a free quote</a>
+      <a class="btn" href="/design?src=site">Get a free design</a>
       <a class="btn ghost" href="tel:+14044360901">(404) 436-0901</a>
     </div>
   </div></div>
@@ -209,88 +257,155 @@ footer b{color:var(--ink)}
   <div class="tcell"><b>5-year product warranty</b><span>UL-rated, IP68-sealed hardware</span></div>
 </div></div>
 
-<section id="pain"><div class="wrap">
-  <p class="eyebrow">Sound familiar?</p>
-  <h2>Still dealing with seasonal lights every year?</h2>
-  <div class="pains">
-    <div class="pain"><h3>The ladder</h3><p>Up in November, up again in January, in the cold, on the one weekend you had free. Every single year.</p></div>
-    <div class="pain"><h3>The tangle</h3><p>Boxes of strands that worked when you packed them and come out half-dead, with the one broken bulb that kills the whole run.</p></div>
-    <div class="pain"><h3>The six-week payoff</h3><p>Hours of hanging, stapling, and extension cords for a look that comes right back down after New Year's.</p></div>
-    <div class="pain"><h3>The annual bill</h3><p>Hiring it out runs $500 to $2,000 per season for install and takedown. That bill comes back every year, forever.</p></div>
+<section id="uses"><div class="wrap">
+  <p class="eyebrow">One system, three jobs</p>
+  <h2>Installed once. Working every night.</h2>
+  <p class="sub">The same slim track does three things most people buy separately. You choose the look from the app; the house does the rest on a schedule.</p>
+  <div class="uses">
+    <div class="use"><img src="assets/accent-wide.jpg" alt="Brick home with warm white permanent lighting across every roofline" loading="lazy"><div><h3><em>Architectural</em> lighting</h3><p>Warm white along the rooflines, 300 nights a year. It reads as custom landscape lighting that happens to be on the house instead of in the beds.</p></div></div>
+    <div class="use"><img src="assets/accent-dormers.jpg" alt="Garage dormers with warm accent lights over each window" loading="lazy" style="object-position:center 25%"><div><h3><em>Accent</em> lighting</h3><p>Peaks, corners, dormers, and the line above a window. A handful of points placed where the architecture deserves attention, instead of outlining everything.</p></div></div>
+    <div class="use"><img src="assets/ryan-multi.jpg" alt="The same home lit in multicolor for a celebration" loading="lazy"><div><h3><em>Celebration</em> lighting</h3><p>Game day, a graduation, December, the Fourth. Pick the colors on the drive home and the house is dressed before the guests arrive. One tap back to everyday.</p></div></div>
   </div>
-  <div class="painctas">
-    <a class="btn" href="/design?src=site">End it with one install</a>
-    <a class="btn ghost" href="tel:+14044360901">(404) 436-0901</a>
+</div></section>
+
+<section id="accent"><div class="wrap">
+  <p class="eyebrow">Accent lighting</p>
+  <h2>Light the details, not just the outline.</h2>
+  <p class="sub">Most permanent lighting traces every edge of the house. Accent lighting is the opposite: fewer points, placed on purpose. The peak of a gable. The corners of a dormer. A short run above a window so the trim glows and the brick falls into shadow.</p>
+  <div class="accent">
+    <figure class="big"><img src="assets/accent-dormers.jpg" alt="Garage dormers at night with warm accent lights above each window and along the eave" loading="lazy"><figcaption>Dormer accents, warm white above each window</figcaption></figure>
+    <div>
+      <ul>
+        <li><div><b>Peaks and gable points</b>A few lights at the apex and down the rake. The roofline reads from the street without a continuous string.</div></li>
+        <li><div><b>Dormers and corners</b>Short runs that trace the dormer cheeks and eave. On a garage wing this is the whole show.</div></li>
+        <li><div><b>Over windows and doors</b>A line of warm light above the trim washes the opening and leaves the wall dark. Quiet, expensive-looking, and it costs less than outlining.</div></li>
+        <li><div><b>Porches, columns and pool decks</b>Under-eave runs on a covered porch or a second-story balcony light the space you actually sit in.</div></li>
+      </ul>
+      <div class="duo">
+        <figure><img src="assets/accent-peaks.jpg" alt="Three gables with warm white lights at each peak and along the porch eave" loading="lazy"><figcaption>Peaks and porch, warm white</figcaption></figure>
+        <figure><img src="assets/pool-blue.jpg" alt="Back of a home and pool deck in blue permanent lighting" loading="lazy"><figcaption>Pool and balcony, blue</figcaption></figure>
+      </div>
+      <p class="looknote">Every accent point is on the same system as the rest of the house, so it changes color with everything else, or stays warm white while the peaks celebrate.</p>
+    </div>
   </div>
 </div></section>
 
 <section id="looks"><div class="wrap">
-  <p class="eyebrow">One house, any look</p>
+  <p class="eyebrow">One home, every look</p>
   <h2>Tap through the looks.</h2>
-  <p class="sub">One home, changed from a phone in seconds. 16 million colors plus a true architectural white.</p>
+  <p class="sub">One installed system, changed from a phone in seconds. 16 million colors plus a true architectural white.</p>
   <div class="tabs" id="looktabs">
     <button class="tab on" data-k="warm">Every night</button>
-    <button class="tab" data-k="xmas">Christmas</button>
+    <button class="tab" data-k="xmas">December</button>
     <button class="tab" data-k="hal">Halloween</button>
     <button class="tab" data-k="tg">Thanksgiving</button>
     <button class="tab" data-k="fall">Fall</button>
   </div>
   <div class="lookimg"><video id="lookvid" muted autoplay loop playsinline preload="metadata" poster="assets/look-warm.jpg" aria-label="A Lumen 514 home in warm white"><source src="assets/look-warm.mp4" type="video/mp4"></video></div>
-  <p class="lookcapt">Real footage. Real footage from our installs. One tap each.</p>
+  <p class="lookcapt">Real footage from our installs. One tap each.</p>
   <p class="looknote" id="looknote">Warm white, every single night. Reads as custom architectural lighting, and it's the look most of our customers run 300 nights a year.</p>
+  <div class="quad">
+    <figure><img src="assets/ryan-warm.jpg" alt="Brick home in warm white permanent lighting" loading="lazy"><figcaption>Every night</figcaption></figure>
+    <figure><img src="assets/ryan-greenwhite.jpg" alt="The same home in green and white" loading="lazy"><figcaption>Green and white</figcaption></figure>
+    <figure><img src="assets/ryan-green.jpg" alt="The same home in green" loading="lazy"><figcaption>Game day</figcaption></figure>
+    <figure><img src="assets/ryan-multi.jpg" alt="The same home in multicolor" loading="lazy"><figcaption>Celebration</figcaption></figure>
+  </div>
+  <p class="lookcapt">Same house, same week, four looks. Nothing on the house changed except the app.</p>
   <div class="occasions">
     <span class="occ gold">Any occasion, one tap</span>
+    <span class="occ">Game day</span>
     <span class="occ">Birthdays</span>
     <span class="occ">Graduations</span>
     <span class="occ">Gender reveals</span>
-    <span class="occ">Game day</span>
-    <span class="occ">Christmas</span>
-    <span class="occ">Halloween</span>
+    <span class="occ">December</span>
     <span class="occ">July 4th</span>
+    <span class="occ">Halloween</span>
     <span class="occ">Valentine's</span>
-    <span class="occ">Easter</span>
     <span class="occ">Welcome homes</span>
   </div>
-  <p class="looknote">Birthday party, graduation, gender reveal: pick the colors in the app on the drive home and the house is dressed for it before the guests arrive.</p>
+</div></section>
+
+<section id="installs"><div class="wrap">
+  <p class="eyebrow">Recent installs</p>
+  <h2>Real homes. Real footage.</h2>
+  <p class="sub">Every clip below is a Lumen 514 install in West Georgia, shot on a phone from the driveway. Your home joins this page next.</p>
+  <div class="reel" id="reel">
+    <figure><video muted loop playsinline preload="none" poster="assets/reel-warm.jpg" data-src="assets/reel-warm.mp4"></video><figcaption>Warm white, every night<small>Brick and shake, three gables</small></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="assets/reel-dormers.jpg" data-src="assets/reel-dormers.mp4"></video><figcaption>Dormer accents<small>Garage wing cycling through colors</small></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="assets/reel-redwhite.jpg" data-src="assets/reel-redwhite.mp4"></video><figcaption>Red and white<small>Same house, December look</small></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="assets/reel-pool.jpg" data-src="assets/reel-pool.mp4"></video><figcaption>Pool and balcony<small>Purple and blue, back of the house</small></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="assets/reel-colonial.jpg" data-src="assets/reel-colonial.mp4"></video><figcaption>Dusk, red and white<small>Painted brick, porch and peaks</small></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="assets/reel-craftsman.jpg" data-src="assets/reel-craftsman.mp4"></video><figcaption>Craftsman, warm white<small>Gables, porch and columns</small></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="assets/reel-estate.jpg" data-src="assets/reel-estate.mp4"></video><figcaption>True white<small>Two-story, every roofline</small></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="assets/reel-day.jpg" data-src="assets/reel-day.mp4"></video><figcaption>Daytime<small>Track color-matched, lights on</small></figcaption></figure>
+  </div>
 </div></section>
 
 <section><div class="wrap">
   <p class="eyebrow">Why permanent</p>
-  <h2>The last time anyone climbs a ladder for lights.</h2>
+  <h2>Built once. Lit for decades.</h2>
   <div class="tablewrap"><table class="vs">
-    <thead><tr><th></th><th>Traditional holiday lights</th><th>Lumen 514 permanent lighting</th></tr></thead>
+    <thead><tr><th></th><th>Seasonal string lights</th><th>Lumen 514 permanent lighting</th></tr></thead>
     <tbody>
-      <tr><td>Ladders</td><td>Climbing in freezing weather, every season</td><td>Never touch a ladder again</td></tr>
-      <tr><td>Storage</td><td>Boxes of tangled strands 11 months a year</td><td>Nothing to store. It lives on your roofline</td></tr>
+      <tr><td>Install</td><td>Every season, on a ladder, in the cold</td><td>Once. Our team, 1 to 2 days</td></tr>
       <tr><td>Daytime look</td><td>Visible wires, clips, sagging strands</td><td>Low-profile track, color-matched, nearly invisible</td></tr>
-      <tr><td>Durability</td><td>Cheap strands that fail and get replaced</td><td>Commercial-grade LEDs rated 50,000+ hours</td></tr>
+      <tr><td>Every night</td><td>Dark 11 months a year</td><td>Architectural warm white on a sunset schedule</td></tr>
       <tr><td>Colors</td><td>One fixed look per strand</td><td>16 million colors plus true white, changed in seconds</td></tr>
+      <tr><td>Durability</td><td>Strands that fail and get replaced</td><td>Commercial-grade LEDs rated 50,000+ hours, IP68-sealed</td></tr>
       <tr><td>Control</td><td>Wall timers and extension cords</td><td>App, voice, schedules, music sync, smart home</td></tr>
-      <tr><td>Cost</td><td>$500–$2,000 every year for install and takedown</td><td>One install. No annual bill, ever again</td></tr>
+      <tr><td>Cost</td><td>$500 to $2,000 every year for install and takedown</td><td>One install. No annual bill, ever again</td></tr>
     </tbody>
   </table></div>
 </div></section>
 
+<section id="commercial"><div class="wrap">
+  <div class="comm">
+    <div>
+      <p class="eyebrow">For business owners</p>
+      <h2>Your building is already your billboard. It just turns off at 6.</h2>
+      <p class="sub" style="margin-bottom:0">The same system on a dealership, restaurant, church or storefront: brand colors on demand, a promo calendar you run from a phone, and zero crews renting lifts every November. Installed after hours. Serviced by section.</p>
+      <div class="aud"><span>Dealerships</span><span>Restaurants</span><span>Dental &amp; medical</span><span>Churches</span><span>Hotels &amp; venues</span><span>Car washes</span><span>Banks</span><span>Self-storage</span><span>HOA clubhouses</span></div>
+      <p style="display:flex;gap:12px;flex-wrap:wrap;margin:0"><a class="btn" href="/commercial">See commercial lighting</a><a class="btn ghost" href="tel:+14044360901">Book a site walk</a></p>
+    </div>
+    <div>
+      <div class="cal" aria-label="One building, a year of looks">
+        <span style="background:#f2f2f2"><b>Jan</b></span>
+        <span style="background:linear-gradient(135deg,#d11 50%,#ffb3c6 50%)"><b>Feb</b></span>
+        <span style="background:#1a9c3a"><b>Mar</b></span>
+        <span style="background:linear-gradient(135deg,#8ad 50%,#f5e07a 50%)"><b>Apr</b></span>
+        <span style="background:linear-gradient(135deg,#c00 33%,#fff 33% 66%,#1b4ea8 66%)"><b>May</b></span>
+        <span style="background:linear-gradient(135deg,#f5a623,#ffd36b)"><b>Jun</b></span>
+        <span style="background:linear-gradient(135deg,#c00 33%,#fff 33% 66%,#1b4ea8 66%)"><b>Jul</b></span>
+        <span style="background:#ffd54a"><b>Aug</b></span>
+        <span style="background:linear-gradient(135deg,#c8102e 50%,#000 50%)"><b>Sep</b></span>
+        <span style="background:linear-gradient(135deg,#ff7a00 50%,#6a0dad 50%)"><b>Oct</b></span>
+        <span style="background:linear-gradient(135deg,#8a4b1d,#f5a623)"><b>Nov</b></span>
+        <span style="background:linear-gradient(135deg,#c00 50%,#1a9c3a 50%)"><b>Dec</b></span>
+      </div>
+      <p class="calnote">A year of looks on one building: brand white, Valentine's, St. Patrick's, Easter, Memorial Day, summer, July 4th, back to school, game day, Halloween, Thanksgiving, December. Each one is a tap.</p>
+    </div>
+  </div>
+</div></section>
+
 <section id="how"><div class="wrap">
   <p class="eyebrow">How it works</p>
-  <h2>From free design to forever lit in 1–2 days.</h2>
+  <h2>From free design to forever lit in 1 to 2 days.</h2>
   <div class="steps">
-    <div class="step"><h3>Free design &amp; quote</h3><p>Tell us about your home and we design the lighting plan for your exact roofline: peaks, eaves, and columns. Many homes we can price from aerial imagery; for the rest we come take a quick look. Either way, the quote is free and you approve everything before work starts.</p></div>
+    <div class="step"><h3>Free design &amp; quote</h3><p>Tell us about your home or building and we design the lighting plan for the exact roofline: peaks, eaves, dormers, columns, and where accent points belong. Many homes we can price from aerial imagery; for the rest we come take a quick look at dusk. The quote is free and you approve everything before work starts.</p></div>
     <div class="step"><h3>Professional install</h3><p>Our install team mounts slim aluminum track color-matched to your trim from 19 colors, tucked under the drip edge with no visible wires. Most homes take 1 to 2 days, and we leave the property spotless.</p></div>
-    <div class="step"><h3>Walkthrough &amp; handoff</h3><p>We connect the free app, build your first scenes and schedules, and show you everything before we leave the driveway. Set it once and your home lights itself every night.</p></div>
+    <div class="step"><h3>Walkthrough &amp; handoff</h3><p>We connect the free app, build your first scenes and schedules, and show you everything before we leave the driveway. Set it once and the house lights itself every night.</p></div>
   </div>
 </div></section>
 
 <section id="gallery"><div class="wrap">
-  <p class="eyebrow">The gallery</p>
-  <h2>Real homes. Every occasion.</h2>
-  <p class="sub">Installs of the Bosso system we're certified on. Your home joins this gallery next.</p>
+  <p class="eyebrow">More installs</p>
+  <h2>Every style of home.</h2>
   <div class="gal">
-    <figure><img src="assets/craftsman.jpg" alt="Craftsman home in warm white permanent lighting" loading="lazy"><figcaption>Warm white, every night</figcaption></figure>
-    <figure><img src="assets/christmas-gable.jpg" alt="Gable in red, green and white Christmas lighting" loading="lazy"><figcaption>Christmas, zero ladders</figcaption></figure>
+    <figure><img src="assets/craftsman.jpg" alt="Craftsman home in warm white permanent lighting" loading="lazy"><figcaption>Craftsman, warm white</figcaption></figure>
+    <figure><img src="assets/accent-peaks.jpg" alt="Brick home with warm white peaks and porch accents" loading="lazy"><figcaption>Peaks and porch accents</figcaption></figure>
     <figure><img src="assets/farmhouse-white.jpg" alt="Modern farmhouse in crisp true white" loading="lazy"><figcaption>True white</figcaption></figure>
+    <figure><img src="assets/pool-blue.jpg" alt="Back of a home and pool in blue lighting" loading="lazy"><figcaption>Pool deck and balcony</figcaption></figure>
     <figure><img src="assets/ranch-amber.jpg" alt="Ranch home in warm amber accents" loading="lazy"><figcaption>Every home, not just estates</figcaption></figure>
-    <figure><img src="assets/green-estate.jpg" alt="Estate lit in green" loading="lazy"><figcaption>Game day</figcaption></figure>
     <figure><img src="assets/stone-closeup.jpg" alt="Close-up of track tucked under a stone gable roofline" loading="lazy"><figcaption>Up close: nearly invisible by day</figcaption></figure>
   </div>
 </div></section>
@@ -300,7 +415,7 @@ footer b{color:var(--ink)}
   <h2>Hardware built for decades. An app built for anyone.</h2>
   <div class="feats">
     <div class="feat"><h3><em>16M</em> colors + true white</h3><p>Every LED individually addressable. Warm white for every night, any color for any occasion, per-zone brightness and warmth.</p></div>
-    <div class="feat"><h3><em>400+</em> presets &amp; schedules</h3><p>Christmas, Halloween, game day, birthdays and graduations built in. Set a schedule once: on at sunset, dim at midnight, holidays on autopilot.</p></div>
+    <div class="feat"><h3><em>400+</em> presets &amp; schedules</h3><p>Game day, December, Halloween, birthdays and graduations built in. Set a schedule once: on at sunset, dim at midnight, celebrations on autopilot.</p></div>
     <div class="feat"><h3>Smart <em>home</em> ready</h3><p>Alexa, Google, Siri, Control4, geofencing, and music sync. If you can send a text, you can run your lights.</p></div>
     <div class="feat"><h3><em>50,000+</em> hour LEDs</h3><p>Commercial-grade, IP68-sealed against Georgia weather, UL-rated components, drawing about as much power as five light bulbs.</p></div>
     <div class="feat"><h3><em>5-year</em> product warranty</h3><p>Lights, track, and accessories carry a 5-year manufacturer warranty. Controllers and power carry 3. We stand behind the workmanship.</p></div>
@@ -325,9 +440,9 @@ footer b{color:var(--ink)}
     <div>
       <p><b>Lumen 514 is owned and run by Josh Linderman of Dallas, GA, a U.S. Army veteran.</b> The standard is simple: clean installs, straight communication, and the design you approve is the install you get.</p>
       <p>Every installation is certified on the Bosso smart lighting system, a platform installed in more than 20,000 homes across all 50 states. Questions reach the owner directly, not a call center.</p>
-      <p><b>Serving:</b> Powder Springs, Kennesaw, Acworth, Dallas, Marietta, Cartersville, Woodstock &amp; Canton. Residential and commercial.</p>
+      <p><b>Serving:</b> Powder Springs, Kennesaw, Acworth, Dallas, Marietta, Cartersville, Woodstock &amp; Canton. <a href="/commercial">Homes and businesses</a>.</p>
     </div>
-    <img src="assets/warm-stone.jpg" alt="Stone home at dusk in warm white permanent lighting" loading="lazy">
+    <img src="assets/accent-wide.jpg" alt="Brick home at night in warm white permanent lighting" loading="lazy">
   </div>
 </div></section>
 
@@ -335,8 +450,10 @@ footer b{color:var(--ink)}
   <p class="eyebrow">FAQ</p>
   <h2>Asked and answered.</h2>
   <details><summary>Can you see the lights during the day?</summary><p>Barely. The low-profile aluminum track is color-matched to your roofline from 19 colors and tucks under the drip edge. From the street your home looks unchanged until dark.</p></details>
-  <details><summary>How much does it cost?</summary><p>It depends on your roofline length and design. Most homeowners are surprised how it compares to just a few seasons of paying for install and takedown. The quote is free and takes about a minute to request. We price many homes from aerial imagery and come take a quick look at the rest.</p></details>
+  <details><summary>How much does it cost?</summary><p>It depends on roofline length and design. Fronts typically start around $3,000 and full homes around $8,000, with financing from about $45 a month. Accent-only designs come in under a full outline. The quote is free and takes about a minute to request. We price many homes from aerial imagery and come take a quick look at the rest.</p></details>
   <details><summary>Do you offer financing?</summary><p>Yes. Monthly payment plans are available through our financing partner, with 0% interest options for qualified buyers. The application takes about two minutes and checking your options does not affect your credit score. <a href="https://app.gethearth.com/partners/lumen-514-llc/josh/apply" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">See your monthly options</a>. Financing is offered through Hearth's lending partners and is subject to credit approval; Lumen 514 is not a lender.</p></details>
+  <details><summary>What is accent lighting?</summary><p>Lighting placed on the details instead of the whole outline: gable peaks, dormer corners, a run above a window or door, a porch eave. It uses fewer points, costs less than a full wrap, and reads as architectural lighting rather than decoration. It lives on the same system, so it changes color with the rest of the house whenever you want it to.</p></details>
+  <details><summary>Do you light businesses?</summary><p>Yes. Dealerships, restaurants, medical and dental offices, churches, storage, car washes and banks. Same hardware, installed after hours, with a promo calendar the manager runs from a phone. <a href="/commercial" style="color:var(--gold);font-weight:700">See commercial lighting</a> or call to book a site walk.</p></details>
   <details><summary>How long do the lights last?</summary><p>Commercial-grade LEDs rated for 50,000+ hours, which is decades of normal use, sealed against sun, rain, and snow, and covered by a 5-year manufacturer warranty.</p></details>
   <details><summary>Is the app hard to use?</summary><p>If you can send a text, you can run your lights. Pick a color, tap a preset, or set a schedule once. We set up your first scenes before we leave, and the free app has a demo mode you can try today.</p></details>
   <details><summary>Who does the installation?</summary><p>Lumen 514 runs every job with an install team certified on the Bosso system. No visible wires, no mess left behind, and we never penetrate your roof.</p></details>
@@ -344,28 +461,28 @@ footer b{color:var(--ink)}
 </div></section>
 
 <section class="ctaband"><div class="wrap">
-  <p class="eyebrow">Book before the holidays</p>
-  <h2>Get your free quote.</h2>
-  <p class="sub">Takes about a minute to request, and we price it three ways around your actual roofline. Install dates for the holiday season are first come, first served.</p>
-  <p style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn" href="/design?src=site">Start my free quote</a><a class="btn ghost" href="tel:+14044360901">Call or text (404) 436-0901</a></p>
+  <p class="eyebrow">Free design</p>
+  <h2>See your home in lights.</h2>
+  <p class="sub">Takes about a minute to request. We design around your actual roofline and price it three ways. Install dates are first come, first served.</p>
+  <p style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn" href="/design?src=site">Start my free design</a><a class="btn ghost" href="tel:+14044360901">Call or text (404) 436-0901</a></p>
   <p style="color:var(--muted);font-size:14px;margin:0">You reach Josh directly · josh@lumen514.com</p>
   <p style="color:var(--muted);font-size:14px;margin:10px 0 0">Financing available, with 0% interest options for qualified buyers. <a href="https://app.gethearth.com/partners/lumen-514-llc/josh/apply" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">See monthly options</a> (2 minutes, no effect on your credit score).</p>
 </div></section>
 
 <footer><div class="wrap">
   <div>
-    <b>Lumen 514</b> · Veteran-owned permanent lighting<br>
+    <b>Lumen 514</b> · Veteran-owned permanent lighting for homes and businesses<br>
     Powder Springs, GA · (404) 436-0901 · josh@lumen514.com
   </div>
   <div>
     Serving Powder Springs, Kennesaw, Acworth, Dallas,<br>
     Marietta, Cartersville, Woodstock &amp; Canton<br>
-    <a href="/privacy.html" style="color:var(--muted);font-size:13px">Privacy policy</a>
+    <a href="/commercial" style="color:var(--muted);font-size:13px">Commercial lighting</a> · <a href="/privacy.html" style="color:var(--muted);font-size:13px">Privacy policy</a>
   </div>
 </div></footer>
 
 <div class="mcta">
-  <a class="btn" href="/design?src=site">Get a free quote</a>
+  <a class="btn" href="/design?src=site">Get a free design</a>
   <a class="btn ghost" href="tel:+14044360901">Call or text</a>
 </div>
 
@@ -384,7 +501,7 @@ footer b{color:var(--ink)}
   ["look-xmas","look-hal","look-tg","look-fall"].forEach(function(n){var i=new Image();i.src='assets/'+n+'.jpg'});
   var LOOKS={
     warm:{src:'assets/look-warm',alt:'A Lumen 514 home in warm white',note:"Warm white, every single night. It reads as custom architectural lighting, and it's the look most homes run 300 nights a year."},
-    xmas:{src:'assets/look-xmas',alt:'The same home in red and white for Christmas',note:'Red and white across every peak and the porch. December is handled without a ladder, and January 1st is one tap back to everyday.'},
+    xmas:{src:'assets/look-xmas',alt:'The same home in red and white for December',note:'Red and white across every peak and the porch for December. January 1st is one tap back to everyday.'},
     hal:{src:'assets/look-hal',alt:'The same home in purple and orange for Halloween',note:'Purple and orange from the same lights. Game day, birthdays, Fourth of July: any color, any night, right from the app.'},
     tg:{src:'assets/look-tg',alt:'Another of our installs in a Thanksgiving mix of orange and warm white',note:'The Thanksgiving preset: orange and warm white together. Tap it the week of, and the house is dressed before the family pulls in.'},
     fall:{src:'assets/look-fall',alt:'The same home in amber for fall',note:'Amber for fall, from the first cool night through Thanksgiving. Set it once in the app and it runs on a schedule.'}
@@ -400,8 +517,17 @@ footer b{color:var(--ink)}
       note.textContent=L.note;
     });
   });
+  /* installs reel: load + play only when on screen */
+  var rv=document.querySelectorAll('#reel video');
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;
+      if(en.isIntersecting){ if(!v.src){v.src=v.dataset.src;v.load();} var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+      else{ v.pause(); }
+    })},{rootMargin:'120px 0px',threshold:0.15});
+    rv.forEach(function(v){ro.observe(v)});
+  } else { rv.forEach(function(v){v.src=v.dataset.src;v.play&&v.play().catch(function(){})}); }
   /* scroll reveal */
-  var els=document.querySelectorAll('.pain,.step,.feat,.gal figure,.appband,.occ,section .eyebrow,section h2,section .sub,.tabs,.lookimg,.tablewrap,.about > *,details,.painctas,.ctaband .btn,.tcell');
+  var els=document.querySelectorAll('.use,.step,.feat,.gal figure,.reel figure,.quad figure,.duo figure,.accent .big,.appband,.occ,section .eyebrow,section h2,section .sub,.tabs,.lookimg,.tablewrap,.about > *,details,.comm,.ctaband .btn,.tcell');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduce&&'IntersectionObserver' in window){
     els.forEach(function(e){
