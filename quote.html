@@ -175,9 +175,9 @@ footer b{color:var(--ink)}
     <b>LUMEN 514</b>
   </span>
   <p class="kicker">Permanent · Professional · Smart</p>
-  <h1 id="h1">Never hang holiday lights again.</h1>
+  <h1 id="h1">Your home, lit every night.</h1>
   <p class="for" id="forline">Here's everything we talked about, in one place.</p>
-  <div class="heroimg"><span class="tag" id="herotag" hidden><b>Your house</b> · classic warm white</span><img id="hero" src="assets/hero-threezone.jpg" alt="One house shown in three lighting looks at once"></div>
+  <div class="heroimg"><span class="tag" id="herotag" hidden><b>Your house</b> · classic warm white</span><img id="hero" src="assets/hero.jpg" alt="One house shown in three lighting looks at once"></div>
   <p class="capt" id="herocapt" hidden>A rendering of your home with the lights installed. The lights are exactly what we install; the rest is staging.</p>
   <div class="vid" id="pvid" hidden></div>
   <p class="vidcapt" id="pvidcapt" hidden>A quick walkthrough of your plan, recorded for you.</p>
@@ -461,9 +461,9 @@ footer b{color:var(--ink)}
     /* their own house if a photo was attached; otherwise the default stays */
     if(/^[A-Za-z0-9_-]{20,}$/.test(ph)){
       var hero=$('hero'), fb=hero.src;
-      hero.onerror=function(){ hero.onerror=null; hero.src=fb; $('herotag').hidden=true; $('herocapt').hidden=true; $('h1').textContent='Never hang holiday lights again.'; };
+      hero.onerror=function(){ hero.onerror=null; hero.src=fb; $('herotag').hidden=true; $('herocapt').hidden=true; $('h1').textContent='Your home, lit every night.'; };
       hero.src='https://lh3.googleusercontent.com/d/'+ph+'=w1600'; hero.alt='Your home at dusk with warm white lights along every peak and eave';
-      $('herotag').hidden=false; $('herocapt').hidden=false; $('h1').textContent='Your home, this Christmas.';
+      $('herotag').hidden=false; $('herocapt').hidden=false; $('h1').textContent='Your home, every night. Any color for the big ones.';
     }
     Q=parseTok(h);
     if(Q&&Q.ft>0&&Q.rate>0){
