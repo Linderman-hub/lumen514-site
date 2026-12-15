@@ -133,6 +133,16 @@ h2{font-size:clamp(24px,5vw,34px);font-weight:900;margin:0 0 10px}
 .looknote{color:var(--muted);font-size:14px;margin-top:10px}
 /* duo */
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.occg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+@media (max-width:560px){.occg{grid-template-columns:repeat(2,1fr)}}
+.occg figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative;background:#000}
+.occg img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.occg figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 9px;font-size:13px;font-weight:700;letter-spacing:.03em;background:linear-gradient(transparent,rgba(5,13,27,.9))}
+.occg figcaption small{display:block;font-weight:600;color:var(--muted);font-size:11.5px;letter-spacing:0}
+.approw{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;align-items:start;margin-top:14px}
+@media (max-width:560px){.approw{grid-template-columns:1fr}}
+.phone{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:300px;margin:0 auto}
+.phone video{display:block;width:100%;aspect-ratio:540/690}
 .duo figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--navy-2)}
 .duo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;max-width:100%}
 .duo figcaption{padding:12px 14px;font-size:14px;color:var(--muted)}
@@ -242,14 +252,34 @@ footer b{color:var(--ink)}
   <p class="sub">One home, changed from a phone in seconds.</p>
   <div class="tabs" id="looks">
     <button class="tab on" data-k="warm">Every night</button>
-    <button class="tab" data-k="xmas">Christmas</button>
+    <button class="tab" data-k="xmas">December</button>
     <button class="tab" data-k="hal">Halloween</button>
     <button class="tab" data-k="tg">Thanksgiving</button>
     <button class="tab" data-k="fall">Fall</button>
+    <button class="tab" data-k="pool">Pool party</button>
   </div>
   <div class="lookimg"><video id="lookvid" muted autoplay loop playsinline preload="metadata" poster="assets/look-warm.jpg" aria-label="A Lumen 514 home in warm white"><source src="assets/look-warm.mp4" type="video/mp4"></video></div>
-  <p class="lookcapt">Real footage. Real footage from our installs. One tap each.</p>
+  <p class="lookcapt">Real footage from our installs. One tap each.</p>
   <p class="looknote" id="looknote">Warm white, every single night. It reads as custom architectural lighting.</p>
+  <div class="occg">
+    <figure><img src="assets/ryan-warm.jpg" alt="Brick home in warm white permanent lighting" loading="lazy"><figcaption>Every night<small>Warm white on a sunset schedule</small></figcaption></figure>
+    <figure><img src="assets/reel-rudolph.jpg" alt="The same home with a red light at every peak" loading="lazy"><figcaption>December<small>The Rudolph preset: red nose on every peak</small></figcaption></figure>
+    <figure><img src="assets/reel-halloween.jpg" alt="A home in purple and green for Halloween" loading="lazy"><figcaption>Halloween<small>Purple and green, every peak</small></figcaption></figure>
+    <figure><img src="assets/ryan-green.jpg" alt="The same home in green for game day" loading="lazy"><figcaption>Game day<small>Your team's colors, kickoff to final whistle</small></figcaption></figure>
+    <figure><img src="assets/ryan-multi.jpg" alt="The same home in multicolor for a celebration" loading="lazy"><figcaption>Celebration<small>Birthdays, graduations, the Fourth</small></figcaption></figure>
+    <figure><img src="assets/look-pool.jpg" alt="Back porch, balcony and pool in blue lighting" loading="lazy"><figcaption>Pool party<small>Blue along the balcony, reflected in the water</small></figcaption></figure>
+  </div>
+  <p class="lookcapt">Same system on every one of these. The look is the only thing that changes.</p>
+</section>
+
+<section class="wrap">
+  <p class="eyebrow">Accent lighting</p>
+  <h2>Light the details, not just the outline.</h2>
+  <p class="sub">Fewer points, placed on purpose: the peak of a gable, the corners of a dormer, a short run above a window. It lives on the same system, so it changes color with the rest of the house or stays warm white while the peaks celebrate.</p>
+  <div class="duo">
+    <figure><img src="assets/accent-dormers.jpg" alt="Garage dormers with warm accent lights above each window" loading="lazy" style="object-position:center 25%"><figcaption><b>Dormers and windows.</b> A warm line above each window; the wall stays dark and the trim glows.</figcaption></figure>
+    <figure><img src="assets/accent-peaks.jpg" alt="Three gables with warm white lights at each peak and along the porch" loading="lazy"><figcaption><b>Peaks and porch.</b> The roofline reads from the street without outlining every edge.</figcaption></figure>
+  </div>
 </section>
 
 <section class="wrap">
@@ -258,7 +288,7 @@ footer b{color:var(--ink)}
   <p class="sub">The track is color-matched to your trim and tucked under the drip edge. Both of these homes have the lights on right now.</p>
   <div class="duo">
     <figure><img src="assets/stone-closeup.jpg" alt="Close-up of the lighting track under a stone gable"><figcaption><b>The detail.</b> Slim aluminum track, matched to the trim from 19 colors.</figcaption></figure>
-    <figure><img src="assets/christmas-gable.jpg" alt="Gable in red, green and white Christmas lighting"><figcaption><b>December, handled.</b> Red and green at the tap of a preset. Zero ladders.</figcaption></figure>
+    <figure><img src="assets/christmas-gable.jpg" alt="Gable in red, green and white Christmas lighting"><figcaption><b>December, handled.</b> Red and green at the tap of a preset, and one tap back on January 1st.</figcaption></figure>
   </div>
 </section>
 
@@ -270,6 +300,13 @@ footer b{color:var(--ink)}
     <a class="store" href="https://apps.apple.com/us/app/bosso-lights/id6467633027" target="_blank" rel="noopener"><b>iPhone</b><span>App Store</span></a>
     <a class="store" href="https://play.google.com/store/apps/details?id=com.bossolighting" target="_blank" rel="noopener"><b>Android</b><span>Google Play</span></a>
     <p class="qrnote">Download free and open <b>demo mode</b>. Presets, schedules, music sync, the whole thing.</p>
+  </div>
+  <div class="approw">
+    <div class="phone"><video id="appvid" muted loop playsinline preload="none" poster="assets/app-presets.jpg" data-src="assets/app-presets.mp4" aria-label="Scrolling the preset list in the Bosso app"></video></div>
+    <div>
+      <p class="looknote" style="margin-top:0"><b style="color:var(--ink)">This is the real preset screen.</b> Accent, America, Baseball, Birthday, Christmas, Christmas Classic, Christmas Warm, Cinco de Mayo, College, Diwali, Easter and on down the list. Tap one and the house changes. Save your own, favorite the ones you use, and put any of them on a schedule.</p>
+      <p class="looknote">We build your first scenes and schedules on install day, so night one it already works.</p>
+    </div>
   </div>
 </section>
 
@@ -307,7 +344,7 @@ footer b{color:var(--ink)}
   var fmt=function(n){return '$'+String(Math.round(n))};
   var NAMES=['Front','Front and Sides','Full Wrap'];
   var SCOPE=['Front eaves and peaks, street view','Front plus both sides of the house','Every eave and peak, all the way around'];
-  var BLURB=['Holiday cheer from the street every December, and a warm glow every other night of the year. Zero ladders, ever.',
+  var BLURB=['Lit from the street every night of the year, and dressed for December, game day or a birthday with one tap.',
     'The house people slow down for. Lit from the street and from the driveway, and the neighbors on both sides get the view too.',
     'Lit from every angle. Backyard birthday parties, graduation cookouts, game day on the patio: the whole house shows up.'];
   var fmtRate=function(r){return '$'+(Math.round(r*100)/100).toLocaleString('en-US')+'/ft'};
@@ -318,8 +355,11 @@ footer b{color:var(--ink)}
     xmas:{src:'assets/look-xmas',note:'Red and white across every peak and the porch, and one tap back to everyday on January 1st.'},
     hal:{src:'assets/look-hal',note:'Purple and orange from the same lights. Game day, birthdays, Fourth of July: any color, any night.'},
     tg:{src:'assets/look-tg',note:'The Thanksgiving preset: orange and warm white together, set from the app the week of.'},
-    fall:{src:'assets/look-fall',note:'Amber for fall. Set it once in the app and it runs on a schedule.'}
+    fall:{src:'assets/look-fall',note:'Amber for fall. Set it once in the app and it runs on a schedule.'},
+    pool:{src:'assets/look-pool',note:'Pool party: blue along the balcony and porch eaves, reflected in the water. The back of the house is on the same system as the front.'}
   };
+  (function(){var v=$('appvid'); if(!v) return; function go(){ if(!v.src){v.src=v.dataset.src;v.load();} var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+    if('IntersectionObserver' in window){ var o=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting) go(); else v.pause(); })},{threshold:0.2}); o.observe(v);} else go(); })();
   [].forEach.call(document.querySelectorAll('#looks .tab'),function(t){
     t.addEventListener('click',function(){
       [].forEach.call(document.querySelectorAll('#looks .tab'),function(x){x.classList.toggle('on',x===t)});
