@@ -128,7 +128,8 @@ h2{font-size:clamp(24px,5vw,34px);font-weight:900;margin:0 0 10px}
 .tab{border:1px solid var(--line);background:none;color:var(--muted);font:700 14px 'Manrope';padding:9px 16px;border-radius:999px;cursor:pointer}
 .tab.on{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .lookimg{border-radius:14px;overflow:hidden;border:1px solid var(--line);max-width:620px;margin:0 auto;background:#000}
-.lookimg img,.lookimg video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.lookimg img,.lookimg video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:aspect-ratio .3s}
+.lookimg.tall video{aspect-ratio:4/5}
 .lookcapt{color:var(--muted);font-size:12.5px;text-align:center;margin:8px 0 0}
 .looknote{color:var(--muted);font-size:14px;margin-top:10px}
 /* duo */
@@ -243,7 +244,7 @@ body.hasbar{padding-bottom:76px}
     <figure><img src="assets/reel-halloween.jpg" alt="A home in purple and green for Halloween" loading="lazy"><figcaption>Halloween<small>Purple and green, every peak</small></figcaption></figure>
     <figure><img src="assets/ryan-green.jpg" alt="The same home in green for game day" loading="lazy"><figcaption>Game day<small>Your team's colors, kickoff to final whistle</small></figcaption></figure>
     <figure><img src="assets/ryan-multi.jpg" alt="The same home in multicolor for a celebration" loading="lazy"><figcaption>Celebration<small>Birthdays, graduations, the Fourth</small></figcaption></figure>
-    <figure><img src="assets/look-pool.jpg" alt="Back porch, balcony and pool in blue lighting" loading="lazy"><figcaption>Pool party<small>Blue along the balcony, reflected in the water</small></figcaption></figure>
+    <figure><img src="assets/pool-party.jpg" alt="Back of a home, balcony and pool in blue lighting" loading="lazy"><figcaption>Pool party<small>Blue along the balcony, reflected in the water</small></figcaption></figure>
   </div>
   <p class="lookcapt">Same system on every one of these. The look is the only thing that changes.</p>
 </section>
@@ -392,10 +393,6 @@ body.hasbar{padding-bottom:76px}
   Serving Powder Springs, Kennesaw, Acworth, Dallas, Marietta, Cartersville, Woodstock &amp; Canton
 </footer>
 
-<div class="bar" id="bar" hidden>
-  <a class="bbtn" href="#plan" id="barPlan">See your plan ↓</a>
-  <a class="bbtn ghost" href="tel:+14044360901">Call</a>
-</div>
 <script>
 (function(){
   'use strict';
@@ -422,7 +419,7 @@ body.hasbar{padding-bottom:76px}
   [].forEach.call(document.querySelectorAll('#looks .tab'),function(t){
     t.addEventListener('click',function(){
       [].forEach.call(document.querySelectorAll('#looks .tab'),function(x){x.classList.toggle('on',x===t)});
-      var L=LOOKS[t.dataset.k], v=$('lookvid');
+      var L=LOOKS[t.dataset.k], v=$('lookvid'); v.parentNode.classList.toggle('tall', t.dataset.k==='pool');
       v.poster=L.src+'.jpg'; v.querySelector('source').src=L.src+'.mp4'; v.load(); var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
       $('looknote').textContent=L.note;
     });
@@ -530,7 +527,6 @@ body.hasbar{padding-bottom:76px}
       $('plan').hidden=false;
       if(Q.name){ $('forline').innerHTML='Prepared for <b></b>. Take the tour first; your numbers are at the end.'; $('forline').querySelector('b').textContent=Q.name; }
       try{ var gf=$('glFt'); if(gf&&Q.ft>0){ gf.textContent=NAMES[Q.opt]+' · '+Q.ft+' ft of roofline, measured'+(Q.virtual?' from imagery':' on site'); gf.hidden=false; } if(Q.name&&$('glTitle')) $('glTitle').textContent=first(Q.name)+', here\'s your home, lit.'; }catch(e){}
-      try{ var bar=$('bar'); if(bar){ bar.hidden=false; document.body.classList.add('hasbar'); var planEl=$('plan'); var seen=false; var upd=function(){ bar.classList.toggle('off', window.scrollY<420 || seen); }; if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; upd(); }); },{threshold:0.05}).observe(planEl); } window.addEventListener('scroll',upd,{passive:true}); upd(); } }catch(e){}
       var rec=Q.opt;
       function renderPlan(o){
         $('planSvg').innerHTML=svgHouse(o.i);

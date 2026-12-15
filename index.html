@@ -74,7 +74,8 @@ h2{font-size:clamp(26px,4.6vw,40px);font-weight:900;line-height:1.08;margin:0 0 
 .tab{border:1px solid var(--line);background:none;color:var(--muted);font:700 14px 'Manrope';padding:9px 16px;border-radius:999px;cursor:pointer}
 .tab.on{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .lookimg{border-radius:14px;overflow:hidden;border:1px solid var(--line);max-width:680px;margin:0 auto;background:#000}
-.lookimg img,.lookimg video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.lookimg img,.lookimg video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:aspect-ratio .3s}
+.lookimg.tall video{aspect-ratio:4/5}
 .lookcapt{color:var(--muted);font-size:12.5px;text-align:center;margin:8px 0 0}
 .looknote{color:var(--muted);font-size:14.5px;margin-top:10px}
 /* compare */
@@ -517,7 +518,7 @@ footer b{color:var(--ink)}
   tabs.forEach(function(t){
     t.addEventListener('click',function(){
       tabs.forEach(function(x){x.classList.toggle('on',x===t)});
-      var L=LOOKS[t.dataset.k];
+      var L=LOOKS[t.dataset.k]; document.querySelector('.lookimg').classList.toggle('tall', t.dataset.k==='pool');
       vid.poster=L.src+'.jpg'; vid.setAttribute('aria-label',L.alt);
       vid.querySelector('source').src=L.src+'.mp4'; vid.load(); var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){});
       note.textContent=L.note;
