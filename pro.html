@@ -428,7 +428,8 @@ footer b{color:var(--ink)}
   <div class="field" style="margin-top:12px"><label for="cNotes">Notes for follow-up</label><textarea id="cNotes" placeholder="Decision makers, objections, trim color, what they got excited about..."></textarea></div>
   <div class="field" style="margin-top:12px"><label style="display:flex;align-items:center;gap:10px;cursor:pointer"><input id="cFin" type="checkbox" checked style="width:20px;height:20px;accent-color:var(--gold)"> Show financing on this quote (monthly estimate, 0% line, Hearth apply button)</label><span class="qmsg">Turn it off for at-cost or neighbor jobs where you'd rather not push payments.</span></div>
   <div class="field" style="margin-top:12px"><label for="cVideo">Personal video for this quote (optional)</label><input id="cVideo" type="url" inputmode="url" autocomplete="off" placeholder="Paste a YouTube (unlisted), Loom or Google Drive link"><span class="qmsg" id="videoMsg"></span></div>
-  <div class="field" style="margin-top:12px"><label for="cLit">Lights video of their house (optional)</label><input id="cLit" type="url" inputmode="url" autocomplete="off" placeholder="YouTube (unlisted) autoplays muted; Loom or Drive shows a play button"><span class="qmsg" id="litMsg">Plays right above the pricing on the quote page, so they watch their house light up while they read the numbers.</span></div>
+  <div class="field photofield" style="margin-top:12px"><label>Lights video of their house (optional)</label><input id="cLitFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" hidden><button type="button" class="qbtn" id="litBtn">Add video from this phone</button><span class="qmsg" id="litMsg">Plays right above the pricing on the quote page. Keep it under 30 seconds (about 30 MB).</span>
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--muted);font-size:13px">Or paste a link instead</summary><input id="cLit" type="url" inputmode="url" autocomplete="off" placeholder="YouTube (unlisted), Loom or Google Drive link" style="margin-top:6px"></details></div>
   <div class="field photofield"><label>Their house, lit (optional)</label><input id="cPhoto" type="file" accept="image/*" hidden><button type="button" class="qbtn" id="photoBtn">Add photo</button><span class="qmsg" id="photoMsg">No photo yet. The quote page shows our default house until you add one.</span><img id="photoPrev" alt="" hidden></div>
   <div class="actions">
     <button class="btn gold" id="saveQ">Save quote</button>
@@ -644,7 +645,7 @@ footer b{color:var(--ink)}
   $('newQ').addEventListener('click',function(){
     ['cName','cPhone','cAddr','cNotes'].forEach(function(id){ $(id).value=''; });
     $('ftA').value=80; $('ftB').value=140; $('ftC').value=210;
-    picked=-1; careOn=false; photoId=''; cardId=''; measure=''; lastLink=''; quoteId=newId(); quoteAt=Date.now(); show=[true,true,true]; discWhy=''; $('dWhy').value=''; videoCode=''; $('cVideo').value=''; $('videoMsg').textContent=''; litCode=''; $('cLit').value=''; $('litMsg').textContent=''; finOn=true; $('cFin').checked=true;
+    picked=-1; careOn=false; photoId=''; cardId=''; measure=''; lastLink=''; quoteId=newId(); quoteAt=Date.now(); show=[true,true,true]; discWhy=''; $('dWhy').value=''; videoCode=''; $('cVideo').value=''; $('videoMsg').textContent=''; litCode=''; $('cLit').value=''; $('cLitFile').value=''; $('litMsg').textContent='Plays right above the pricing on the quote page. Keep it under 30 seconds (about 30 MB).'; finOn=true; $('cFin').checked=true;
     $('cPhoto').value=''; $('photoPrev').hidden=true; $('photoPrev').removeAttribute('src');
     $('photoMsg').textContent='No photo yet. The quote page shows our default house until you add one.';
     [].forEach.call(document.querySelectorAll('#measure button'),function(x){x.classList.remove('on')});
@@ -799,9 +800,27 @@ footer b{color:var(--ink)}
     else if(c){ videoCode=c; $('videoMsg').textContent='Video attached. It plays under their house photo on the quote page.'; }
     else { videoCode=''; $('videoMsg').textContent='That link is not a YouTube, Loom or Google Drive video link.'; }
   });
+  var LIT_MAX=32*1024*1024;
+  $('litBtn').addEventListener('click',function(){ $('cLitFile').click(); });
+  $('cLitFile').addEventListener('change',function(){
+    var file=$('cLitFile').files&&$('cLitFile').files[0]; if(!file) return;
+    if(file.size>LIT_MAX){ $('litMsg').textContent='That video is '+Math.round(file.size/1048576)+' MB. Trim it under 30 seconds (about 30 MB) and try again.'; $('cLitFile').value=''; return; }
+    $('litMsg').textContent='Uploading '+Math.round(file.size/1048576)+' MB… keep this page open.'; lastLink='';
+    var rd=new FileReader();
+    rd.onload=function(){
+      var data=String(rd.result||''); if(file.type==='' ) data=data.replace(/^data:[^;]*;/, 'data:video/mp4;');
+      fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({type:'video',name:quoteId+' lights',data:data})})
+        .then(function(r){return r.json()}).then(function(j){
+          if(j&&j.id){ litCode='d'+j.id; $('cLit').value=codeUrl(litCode); $('litMsg').textContent='Lights video attached. It plays above the pricing with a play button.'; }
+          else { litCode=''; $('litMsg').textContent='Upload failed'+(j&&j.error?': '+j.error:'')+'. Try again, or paste a link below.'; }
+        }).catch(function(){ litCode=''; $('litMsg').textContent='Upload failed. Check signal and try again, or paste a link below.'; });
+    };
+    rd.onerror=function(){ $('litMsg').textContent='Could not read that video.'; };
+    rd.readAsDataURL(file);
+  });
   $('cLit').addEventListener('input',function(){
     var v=$('cLit').value.trim(); var c=parseVideo(v); lastLink='';
-    if(!v){ litCode=''; $('litMsg').textContent='Plays right above the pricing on the quote page.'; }
+    if(!v){ litCode=''; $('litMsg').textContent='Plays right above the pricing on the quote page. Keep it under 30 seconds (about 30 MB).'; }
     else if(c){ litCode=c; $('litMsg').textContent=(c[0]==='y'?'Lights video attached. Autoplays muted above the pricing.':'Lights video attached. Shows with a play button above the pricing.'); }
     else { litCode=''; $('litMsg').textContent='That link is not a YouTube, Loom or Google Drive video link.'; }
   });
