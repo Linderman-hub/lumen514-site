@@ -811,7 +811,7 @@ footer b{color:var(--ink)}
       var data=String(rd.result||''); if(file.type==='' ) data=data.replace(/^data:[^;]*;/, 'data:video/mp4;');
       fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({type:'video',name:quoteId+' lights',data:data})})
         .then(function(r){return r.json()}).then(function(j){
-          if(j&&j.id){ litCode='d'+j.id; $('cLit').value=codeUrl(litCode); $('litMsg').textContent='Lights video attached. It plays above the pricing with a play button.'; }
+          if(j&&j.id){ litCode='d'+j.id; $('cLit').value=codeUrl(litCode); $('litMsg').textContent='Lights video attached. It autoplays above the pricing.'; }
           else { litCode=''; $('litMsg').textContent='Upload failed'+(j&&j.error?': '+j.error:'')+'. Try again, or paste a link below.'; }
         }).catch(function(){ litCode=''; $('litMsg').textContent='Upload failed. Check signal and try again, or paste a link below.'; });
     };

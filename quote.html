@@ -522,8 +522,21 @@ body.hasbar{padding-bottom:76px}
     function embedUrl(c){ var id=c.slice(1); return c[0]==='y'?'https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1' : c[0]==='l'?'https://www.loom.com/embed/'+id : c[0]==='d'?'https://drive.google.com/file/d/'+id+'/preview':''; }
     function okCode(c){ return /^y[A-Za-z0-9_-]{11}$/.test(c)||/^l[a-f0-9]{32}$/.test(c)||/^d[A-Za-z0-9_-]{20,}$/.test(c); }
     if(okCode(vc)){ $('pvid').innerHTML='<iframe src="'+embedUrl(vc)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Your video walkthrough"></iframe>'; $('pvid').hidden=false; $('pvidcapt').hidden=false; }
-    if(okCode(lc)){ var lsrc=lc[0]==='y'?'https://www.youtube-nocookie.com/embed/'+lc.slice(1)+'?autoplay=1&mute=1&loop=1&playlist='+lc.slice(1)+'&controls=0&rel=0&modestbranding=1&playsinline=1':embedUrl(lc);
-      $('litvid').innerHTML='<iframe src="'+lsrc+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Your home in lights"></iframe>'; $('lit').hidden=false; }
+    if(okCode(lc)){
+      if(lc[0]==='d'){
+        /* Drive: stream the original file straight into a video tag (plays at once, autoplays muted).
+           If Drive refuses the direct stream, fall back to its own player. */
+        var did=lc.slice(1), lv=document.createElement('video');
+        lv.muted=true; lv.autoplay=true; lv.loop=true; lv.playsInline=true; lv.controls=true; lv.preload='auto';
+        lv.setAttribute('aria-label','Your home in lights'); lv.style.cssText='position:absolute;inset:0;width:100%;height:100%;background:#000';
+        lv.src='https://drive.google.com/uc?export=download&id='+did;
+        lv.addEventListener('error',function(){ $('litvid').innerHTML='<iframe src="'+embedUrl(lc)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Your home in lights"></iframe>'; });
+        $('litvid').appendChild(lv); var lp=lv.play(); if(lp&&lp.catch) lp.catch(function(){});
+      } else {
+        var lsrc=lc[0]==='y'?'https://www.youtube-nocookie.com/embed/'+lc.slice(1)+'?autoplay=1&mute=1&loop=1&playlist='+lc.slice(1)+'&controls=0&rel=0&modestbranding=1&playsinline=1':embedUrl(lc);
+        $('litvid').innerHTML='<iframe src="'+lsrc+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Your home in lights"></iframe>';
+      }
+      $('lit').hidden=false; }
     if(okCode(INSTALL_VIDEO)){ $('ivid').innerHTML='<iframe src="'+embedUrl(INSTALL_VIDEO)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="What install day looks like"></iframe>'; $('installvid').hidden=false; }
     /* their own house if a photo was attached; otherwise the default stays */
     if(/^[A-Za-z0-9_-]{20,}$/.test(ph)){
