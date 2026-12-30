@@ -310,6 +310,14 @@ body.hasbar{padding-bottom:76px}
   </div>
 </section>
 
+<section id="lit" class="wrap" hidden>
+  <p class="eyebrow">Your home, lit</p>
+  <h2>Here's your house with the lights on.</h2>
+  <p class="sub">Rendered from your photo so you can see the lights move on your own rooflines. The numbers are right below.</p>
+  <div class="vid" id="litvid"></div>
+  <p class="vidcapt">A rendering of your home. Real installs are the photos above.</p>
+</section>
+
 <section id="plan" class="wrap" hidden>
   <p class="eyebrow" id="planEyebrow">Your plan</p>
   <h2 id="planTitle">Your home, lit.</h2>
@@ -505,7 +513,7 @@ body.hasbar{padding-bottom:76px}
   var Q=null;
   try{
     var h=(location.hash||'').replace(/^#/,'');
-    var ph='', vc=''; if(h.indexOf('~')>0){ var tails=h.split('~'); h=tails[0]; ph=tails[1]||''; vc=tails[2]||''; }
+    var ph='', vc='', lc=''; if(h.indexOf('~')>0){ var tails=h.split('~'); h=tails[0]; ph=tails[1]||''; vc=tails[2]||''; lc=tails[3]||''; }
     /* fixed install-day video on every quote: set INSTALL_VIDEO to a YouTube id, loom id (l...) or drive id (d...) */
     var INSTALL_VIDEO='';
     /* financing through Hearth. apr/months = the best-credit 7-year offer in Hearth's calculator (Nov 2026); re-check each season. zero = 0% promo is on the plan */
@@ -514,6 +522,8 @@ body.hasbar{padding-bottom:76px}
     function embedUrl(c){ var id=c.slice(1); return c[0]==='y'?'https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1' : c[0]==='l'?'https://www.loom.com/embed/'+id : c[0]==='d'?'https://drive.google.com/file/d/'+id+'/preview':''; }
     function okCode(c){ return /^y[A-Za-z0-9_-]{11}$/.test(c)||/^l[a-f0-9]{32}$/.test(c)||/^d[A-Za-z0-9_-]{20,}$/.test(c); }
     if(okCode(vc)){ $('pvid').innerHTML='<iframe src="'+embedUrl(vc)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Your video walkthrough"></iframe>'; $('pvid').hidden=false; $('pvidcapt').hidden=false; }
+    if(okCode(lc)){ var lsrc=lc[0]==='y'?'https://www.youtube-nocookie.com/embed/'+lc.slice(1)+'?autoplay=1&mute=1&loop=1&playlist='+lc.slice(1)+'&controls=0&rel=0&modestbranding=1&playsinline=1':embedUrl(lc);
+      $('litvid').innerHTML='<iframe src="'+lsrc+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Your home in lights"></iframe>'; $('lit').hidden=false; }
     if(okCode(INSTALL_VIDEO)){ $('ivid').innerHTML='<iframe src="'+embedUrl(INSTALL_VIDEO)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="What install day looks like"></iframe>'; $('installvid').hidden=false; }
     /* their own house if a photo was attached; otherwise the default stays */
     if(/^[A-Za-z0-9_-]{20,}$/.test(ph)){
